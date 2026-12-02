@@ -658,6 +658,23 @@ namespace Framework.ViewModel.Commands
         #endregion
 
         #region Morphological operations
+        private ICommand _connectedComponentsCommand;
+        public ICommand ConnectedComponentsCommand =>
+            _connectedComponentsCommand ??= new RelayCommand(ShowConnectedComponents);
+
+        private void ShowConnectedComponents(object parameter)
+        {
+            if (!IsImageLoaded())
+                return;
+
+            using var converted = GrayInitialImage == null ? Tools.Convert(ColorInitialImage) : null;
+            var gray = GrayInitialImage ?? converted;
+            using var binary = Tools.Binarization(gray, Thresholding.MinErr(gray));
+            var result = MorphologicalOperations.ConnectedComponents(binary);
+
+            ClearProcessedCanvas(parameter);
+            ColorProcessedImage = result;
+        }
         #endregion
 
         #region Geometric transformations

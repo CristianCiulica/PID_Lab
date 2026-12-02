@@ -141,7 +141,9 @@
             </MenuItem>
 
             <MenuItem Header="Morphological operations">
-
+                <MenuItem Header="Connected components"
+                          Command="{Binding MenuCommands.ConnectedComponentsCommand}"
+                          CommandParameter="{Binding ElementName=processedImageCanvas}"/>
             </MenuItem>
 
             <MenuItem Header="Geometric transformations">
